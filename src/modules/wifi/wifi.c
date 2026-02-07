@@ -103,11 +103,12 @@ bool ffPrintWifi(FFWifiOptions* options)
         else
         {
             FF_STRBUF_AUTO_DESTROY percentNum = ffStrbufCreate();
+            const double signalQuality = item->conn.signalQuality != -DBL_MAX ? item->conn.signalQuality : 0.;
             if (percentType & FF_PERCENTAGE_TYPE_NUM_BIT)
-                ffPercentAppendNum(&percentNum, item->conn.signalQuality, options->percent, false, &options->moduleArgs);
+                ffPercentAppendNum(&percentNum, signalQuality, options->percent, false, &options->moduleArgs);
             FF_STRBUF_AUTO_DESTROY percentBar = ffStrbufCreate();
             if (percentType & FF_PERCENTAGE_TYPE_BAR_BIT)
-                ffPercentAppendBar(&percentBar, item->conn.signalQuality, options->percent, &options->moduleArgs);
+                ffPercentAppendBar(&percentBar, signalQuality, options->percent, &options->moduleArgs);
 
             FF_PRINT_FORMAT_CHECKED(FF_WIFI_MODULE_NAME, moduleIndex, &options->moduleArgs, FF_PRINT_TYPE_DEFAULT, ((FFformatarg[]){
                 FF_FORMAT_ARG(item->inf.description, "inf-desc"),
